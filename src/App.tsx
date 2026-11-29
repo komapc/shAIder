@@ -201,7 +201,7 @@ const App: React.FC = () => {
           
           <button 
             onClick={toggleSidebar}
-            className="mt-6 p-2 text-gray-400 hover:text-white hover:bg-[#222] rounded-lg transition-colors flex-shrink-0"
+            className="mt-6 p-2 text-gray-400 hover:text-white hover:bg-[#222] rounded-lg transition-colors shrink-0"
             title={isSidebarVisible ? "Hide Sidebar" : "Show Sidebar"}
           >
             {isSidebarVisible ? <PanelLeftClose size={20} /> : <PanelLeft size={20} />}
@@ -230,7 +230,7 @@ const App: React.FC = () => {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Describe the visual effect... (e.g., 'A metallic pulsing sphere')"
-              className="flex-1 w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-4 py-3 pl-5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all text-sm placeholder:text-gray-600 resize-none overflow-y-auto shadow-inner min-h-0"
+              className="flex-1 w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-4 py-3 pl-5 focus:outline-hidden focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all text-sm placeholder:text-gray-600 resize-none overflow-y-auto shadow-inner min-h-0"
             />
           </div>
 
@@ -257,11 +257,11 @@ const App: React.FC = () => {
               value={sceneDescription}
               onChange={(e) => setSceneDescription(e.target.value)}
               placeholder="Describe the scene layout... (e.g., 'A table with a cube on it')"
-              className="flex-1 w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-4 py-3 pl-5 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all text-sm placeholder:text-gray-600 resize-none overflow-y-auto shadow-inner min-h-0"
+              className="flex-1 w-full bg-[#1a1a1a] border border-gray-700 rounded-lg px-4 py-3 pl-5 focus:outline-hidden focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all text-sm placeholder:text-gray-600 resize-none overflow-y-auto shadow-inner min-h-0"
             />
           </div>
 
-          <div className="flex flex-col gap-2 pt-6 flex-shrink-0">
+          <div className="flex flex-col gap-2 pt-6 shrink-0">
             <button 
               onClick={() => handleGenerate(false)}
               disabled={isLoading}
@@ -308,7 +308,7 @@ const App: React.FC = () => {
             <div className={`transition-all duration-300 overflow-hidden border-b border-gray-800 flex flex-col ${isParamsCollapsed ? 'h-[32px]' : 'h-1/3 min-h-[150px]'}`}>
                <div 
                  onClick={() => setIsParamsCollapsed(!isParamsCollapsed)}
-                 className="bg-[#1a1a1a] px-4 py-2 flex items-center justify-between cursor-pointer hover:bg-[#222] transition-colors flex-shrink-0"
+                 className="bg-[#1a1a1a] px-4 py-2 flex items-center justify-between cursor-pointer hover:bg-[#222] transition-colors shrink-0"
                >
                   <h3 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Parameters</h3>
                   {isParamsCollapsed ? <ChevronDown size={14} className="text-gray-500" /> : <ChevronUp size={14} className="text-gray-500" />}
@@ -393,7 +393,7 @@ const App: React.FC = () => {
                 Compiling...
               </div>
             )}
-            <div className="bg-black/40 backdrop-blur-md border border-white/5 text-gray-500 px-3 py-1 rounded text-[10px] font-mono">
+            <div className="bg-black/40 backdrop-blur-md border border-white/5 text-gray-500 px-3 py-1 rounded-sm text-[10px] font-mono">
               60 FPS
             </div>
           </div>

@@ -18,14 +18,14 @@ const ParametersPanel: React.FC = () => {
     <div className="flex flex-col h-full overflow-hidden">
       <div className="bg-[#1a1a1a] px-4 py-2 border-b border-gray-800 flex items-center justify-between">
         <h3 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Parameters</h3>
-        <span className="text-[9px] bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded font-mono border border-blue-500/20">
+        <span className="text-[9px] bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded-sm font-mono border border-blue-500/20">
           {uniforms.length}
         </span>
       </div>
       
       <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
         {uniforms.map((u) => (
-          <div key={u.name} className="space-y-2">
+          <div key={u.name} className="[&>*+*]:mt-2">
             <div className="flex items-center justify-between">
               <label className="text-[10px] font-mono text-gray-400">{u.name}</label>
               <span className="text-[9px] font-mono text-gray-600">
@@ -55,7 +55,7 @@ const ParametersPanel: React.FC = () => {
                   type="text"
                   value={String(u.value)}
                   onChange={(e) => updateUniform(u.name, e.target.value)}
-                  className="flex-1 bg-[#1a1a1a] border border-gray-800 rounded px-2 py-1 text-[10px] font-mono focus:outline-none focus:border-blue-500/50"
+                  className="flex-1 bg-[#1a1a1a] border border-gray-800 rounded-sm px-2 py-1 text-[10px] font-mono focus:outline-hidden focus:border-blue-500/50"
                 />
                 <input
                   type="color"
@@ -78,7 +78,7 @@ const ParametersPanel: React.FC = () => {
                       newValue[i] = parseFloat(e.target.value);
                       updateUniform(u.name, newValue);
                     }}
-                    className="bg-[#1a1a1a] border border-gray-800 rounded px-2 py-1 text-[10px] font-mono focus:outline-none focus:border-blue-500/50"
+                    className="bg-[#1a1a1a] border border-gray-800 rounded-sm px-2 py-1 text-[10px] font-mono focus:outline-hidden focus:border-blue-500/50"
                   />
                 ))}
               </div>
