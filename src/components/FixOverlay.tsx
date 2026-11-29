@@ -13,7 +13,7 @@ const FixOverlay: React.FC<FixOverlayProps> = ({ isLoading, onFix }) => {
   if (!lastError && isCompiled) return null;
 
   return (
-    <div className="absolute top-20 left-1/2 -translate-x-1/2 z-[100] w-full max-w-2xl px-4 animate-in fade-in zoom-in duration-300">
+    <div className="absolute top-20 left-1/2 -translate-x-1/2 z-100 w-full max-w-2xl px-4 animate-in fade-in zoom-in duration-300">
       <div className="bg-[#1a0a0a]/95 backdrop-blur-xl border border-red-500/30 rounded-2xl shadow-2xl overflow-hidden shadow-red-950/20">
         <div className="bg-red-500/10 px-6 py-4 flex items-center justify-between border-b border-red-500/20">
           <div className="flex items-center gap-3">

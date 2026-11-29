@@ -23,7 +23,7 @@ const LibraryPanel: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#111] border-l border-gray-800 w-64 flex-shrink-0">
+    <div className="flex flex-col h-full bg-[#111] border-l border-gray-800 w-64 shrink-0">
       <div className="flex border-b border-gray-800">
         <button 
           onClick={() => setActiveTab('materials')}
@@ -50,7 +50,7 @@ const LibraryPanel: React.FC = () => {
 
       <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
         {activeTab === 'materials' && (
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <h3 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Materials</h3>
             {MATERIAL_LIBRARY.map((mat) => (
               <button
@@ -69,7 +69,7 @@ const LibraryPanel: React.FC = () => {
         )}
 
         {activeTab === 'objects' && (
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <h3 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Geometries</h3>
             {OBJECT_LIBRARY.map((obj) => (
               <button
@@ -77,7 +77,7 @@ const LibraryPanel: React.FC = () => {
                 onClick={() => handleApplyObject(obj.type, obj.name)}
                 className="w-full text-left p-3 rounded-lg bg-[#1a1a1a] border border-gray-800 hover:border-blue-500/50 hover:bg-[#222] transition-all group flex items-center gap-3"
               >
-                <div className="p-2 bg-[#222] rounded text-gray-400 group-hover:text-blue-400 transition-colors">
+                <div className="p-2 bg-[#222] rounded-sm text-gray-400 group-hover:text-blue-400 transition-colors">
                   <Box size={14} />
                 </div>
                 <div className="flex-1">
@@ -91,7 +91,7 @@ const LibraryPanel: React.FC = () => {
         )}
 
         {activeTab === 'textures' && (
-          <div className="space-y-2">
+          <div className="[&>*+*]:mt-2">
             <h3 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Textures</h3>
             {TEXTURE_LIBRARY.map((tex) => (
               <button
@@ -100,7 +100,7 @@ const LibraryPanel: React.FC = () => {
                 className="w-full p-3 rounded-lg bg-[#1a1a1a] border border-gray-800 hover:border-blue-500/50 hover:bg-[#222] transition-all group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-[#222] rounded overflow-hidden border border-gray-800 group-hover:border-blue-500/30 transition-colors">
+                  <div className="w-10 h-10 bg-[#222] rounded-sm overflow-hidden border border-gray-800 group-hover:border-blue-500/30 transition-colors">
                     <img src={tex.url} alt={tex.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1">
