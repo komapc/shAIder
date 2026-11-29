@@ -17,7 +17,7 @@
     "@aws-sdk/client-bedrock-runtime": "^3.1177.0",
     "@aws-sdk/client-secrets-manager": "^3.1177.0",
     "@codemirror/lang-cpp": "^6.0.3",
-    "@react-three/drei": "^9.108.3",
+    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^8.16.8",
     "@uiw/codemirror-theme-vscode": "^4.25.13",
     "@uiw/react-codemirror": "^4.25.13",
