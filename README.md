@@ -52,6 +52,23 @@ node api/local-server.js # needs AWS credentials with Bedrock access (or OPENROU
 | `npx playwright test` | end-to-end tests |
 
 ## Deployment
+### Google Cloud + GitHub Pages (replacing Amplify)
+The app is moving from AWS to Google Cloud project `lipu-main`:
+```
+Browser (React + Three.js, GitHub Pages: shader.lipu.dev)
+   │  POST /api/generate-shader (CORS: shader.lipu.dev only)
+   ▼
+Cloud Run service shaider-api (server/, europe-west1)
+   │  generateContent, keyless as the service account
+   ▼
+Vertex AI — Gemini 3.5 Flash
+```
+- **API:** `server/index.js` (Express) reuses `api/shader-core.js` for validation, prompts and JSON parsing. Deploy with `server/deploy.sh`.
+- **Rate limiting:** 60 requests per hour per client (IPv4 address or IPv6 /64) and 500 per day overall, counted in Firestore (collection `ratelimit`, TTL on `expiresAt`). The client address is the last `X-Forwarded-For` entry, which Google's front end appends. At most 2 instances run. Override with `RATE_PER_IP_PER_HOUR` / `RATE_PER_DAY`.
+- **Site:** `.github/workflows/pages.yml` builds with `VITE_API_BASE` set to the Cloud Run URL and publishes to GitHub Pages on every push to `main`.
+- **Cutover:** point the Cloudflare `shader` CNAME at `komapc.github.io` (DNS only). Rollback: point it back at the Amplify CloudFront domain.
+
+### AWS Amplify (until the cutover)
 Pushing to `main` triggers an Amplify build (`amplify.yml`): backend via `ampx pipeline-deploy`, then the frontend. The Amplify app uses a service role (`amplify-shaider-service-role`) so the pipeline can read CDK bootstrap parameters.
 
 Optional environment variable for the Lambda: `BEDROCK_MODEL_ID` (override the model). The Lambda runs on Node.js 22 and talks to Bedrock only.

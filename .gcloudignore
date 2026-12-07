@@ -1,0 +1,8 @@
+# Upload only what the Cloud Run image needs (see Dockerfile).
+*
+!Dockerfile
+!api/
+api/*
+!api/shader-core.js
+!server/
+server/node_modules/
