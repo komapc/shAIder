@@ -34,9 +34,8 @@ jobs:
         env:
           # Public URL of the Cloud Run API (no secret: the browser calls it).
           VITE_API_BASE: https://shaider-api-618790721475.europe-west1.run.app
-        run: |
-          npm run build
-          echo shader.lipu.dev > dist/CNAME
+        # The custom domain is a repo setting; Actions-based Pages ignores a CNAME file.
+        run: npm run build
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
