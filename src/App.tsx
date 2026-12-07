@@ -121,8 +121,9 @@ const App: React.FC = () => {
           if (!payload) throw new Error('Empty response from the generation API. Please try again.');
           data = JSON.parse(payload);
       } else {
-          // Fallback to local node server
-          const response = await fetch('/api/generate-shader', {
+          // Plain HTTP API: the Cloud Run service (VITE_API_BASE, set by the
+          // GitHub Pages build) or, in development, the local node server
+          const response = await fetch(`${import.meta.env.VITE_API_BASE ?? ''}/api/generate-shader`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
