@@ -9,7 +9,13 @@ function fakeDb() {
   const docs = new Map();
   return {
     docs,
-    collection: () => ({ doc: (id) => ({ id }) }),
+    collection: () => ({
+      doc: (id) => {
+        // Firestore rejects these ids at runtime; the stand-in must too.
+        if (id.includes('/')) throw new Error(`documentPath must point to a document: ${id}`);
+        return { id };
+      },
+    }),
     runTransaction: async (fn) =>
       fn({
         get: async (ref) => ({
@@ -40,6 +46,16 @@ describe('enforceRateLimit', () => {
     await enforceRateLimit(db, 'a', limits, now);
     await enforceRateLimit(db, 'b', limits, now);
     await expect(enforceRateLimit(db, 'c', limits, now)).rejects.toBeInstanceOf(RateLimitError);
+  });
+
+  it('caps an IPv6 caller per /64 network', async () => {
+    const db = fakeDb();
+    const limits = { perIpPerHour: 2, perDay: 10 };
+    await enforceRateLimit(db, '2001:db8:abcd:12::1', limits, now);
+    await enforceRateLimit(db, '2001:db8:abcd:12:aaaa::2', limits, now);
+    await expect(enforceRateLimit(db, '2001:db8:abcd:12::3', limits, now)).rejects.toBeInstanceOf(
+      RateLimitError,
+    );
   });
 
   it('sets an expiry for the TTL policy', async () => {

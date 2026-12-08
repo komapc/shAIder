@@ -31,9 +31,18 @@ async function enforceRateLimit(db, ip, limits = DEFAULT_LIMITS, nowMs = Date.no
   const day = Math.floor(sec / 86400);
   const hour = Math.floor(sec / 3600);
   // Per-IP first, so a blocked caller cannot burn the shared daily budget.
-  // Firestore document ids cannot hold '/', which IPv4/IPv6 never contain.
-  await hit(db, `ip#${ipBucket(ip)}#${hour}`, limits.perIpPerHour, (hour + 2) * 3600);
+  await hit(db, `ip#${docId(ipBucket(ip))}#${hour}`, limits.perIpPerHour, (hour + 2) * 3600);
   await hit(db, `global#${day}`, limits.perDay, (day + 2) * 86400);
+}
+
+/**
+ * A Firestore document id cannot contain '/'. The IPv6 bucket does ("…::/64"):
+ * until 2026-12-08 every IPv6 caller's hit threw, the limiter failed open, and
+ * IPv6 clients had neither the hourly nor the daily cap (88 unlimited Gemini
+ * calls from one /64 in an hour on 2026-12-07).
+ */
+function docId(s) {
+  return s.replace(/\//g, '_');
 }
 
 /**
